@@ -42,6 +42,17 @@ The detailed engineering logs, with every finding, dead end and boot-arg, are in
 
 You need an **unlocked** Pixel 7 Pro, rooted (Magisk) for reading the boot log, and a PC.
 
+Before copying or building anything, run the non-destructive device preflight from Windows PowerShell:
+
+```powershell
+pwsh -File tools/preflight.ps1
+```
+
+The script verifies that `adb` and `fastboot` are available, that the attached device is the `cheetah`
+Pixel 7 Pro, and that the required vendor firmware files are present locally. It does not flash, reboot,
+or boot the phone. Do not place vendor firmware, IPSW files, Wi-Fi credentials, or extracted iOS data in
+Git commits.
+
 1. **HackiOS.** Clone it into `hackios/` here (git ignores that folder):
    `git clone https://github.com/oosexgang/hakios-xnu-kernel hackios`.
    Follow its README to extract iOS 16.5 and to set up the kernel build, which needs Linux or WSL.
